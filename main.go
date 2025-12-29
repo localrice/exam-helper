@@ -1,6 +1,7 @@
 package main
 
 import (
+	"exam-partner/internal/gemini"
 	"exam-partner/internal/pdfreader"
 	"exam-partner/internal/prompt"
 	"mime/multipart"
@@ -61,10 +62,18 @@ func generateHandler(c *gin.Context) {
 		pyqText += "\n\n" + text
 	}
 
-	finalPrompt := prompt.BuildExamPrompt("", pyqText)
+	finalPrompt := prompt.BuildExamPrompt(pyqText)
+
+	questions, err := gemini.GeneratePaper(finalPrompt)
+	if err != nil {
+		c.JSON(http.StatusInternalServerError, gin.H{
+			"error": err.Error(),
+		})
+		return
+	}
 
 	c.JSON(http.StatusOK, gin.H{
-		"prompt": finalPrompt,
+		"questions": questions,
 	})
 }
 
