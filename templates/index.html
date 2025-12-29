@@ -44,7 +44,7 @@
         if (data.error) {
           output.textContent = "Error: " + data.error;
         } else {
-          output.textContent = data.prompt;
+          output.textContent = data.questions;
         }
       } catch (err) {
         output.textContent = "Request failed: " + err.message;
