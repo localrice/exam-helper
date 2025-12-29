@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>exam paper partner</title>
+</head>
+<body>
+  <form id="uploadForm">
+    <p>
+      <label>
+        upload pyqs
+        <br>
+        <input type="file" name="pyqs" accept="application/pdf" multiple required>
+      </label>
+    </p>
+
+    <button type="submit">Generate</button>
+  </form>
+
+  <hr>
+
+  <h3>Result prompt</h3>
+  <pre id="output">No output yet.</pre>
+
+  <script>
+    const form = document.getElementById("uploadForm");
+    const output = document.getElementById("output");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      output.textContent = "Processing PDFs...";
+
+      const formData = new FormData(form);
+
+      try {
+        const res = await fetch("/generate", {
+          method: "POST",
+          body: formData
+        });
+
+        const data = await res.json();
+
+        if (data.error) {
+          output.textContent = "Error: " + data.error;
+        } else {
+          output.textContent = data.prompt;
+        }
+      } catch (err) {
+        output.textContent = "Request failed: " + err.message;
+      }
+    });
+  </script>
+</body>
+</html>
