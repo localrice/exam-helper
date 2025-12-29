@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <title>exam paper partner</title>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
 </head>
 <body>
   <form id="uploadForm">
@@ -19,12 +21,19 @@
 
   <hr>
 
-  <h3>Result prompt</h3>
-  <pre id="output">No output yet.</pre>
+  <h3>Question paper:</h3>
+  <!-- <div id="direct-output"></div> -->
+  <div id="output">No output yet.</div>
+
 
   <script>
+
+    marked.setOptions({
+      breaks: true
+    });
     const form = document.getElementById("uploadForm");
     const output = document.getElementById("output");
+    // const direct_output = document.getElementById("direct-output")
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -44,7 +53,9 @@
         if (data.error) {
           output.textContent = "Error: " + data.error;
         } else {
-          output.textContent = data.questions;
+          // direct_output.innerHTML = data.questions
+          output.innerHTML = marked.parse(data.questions);
+
         }
       } catch (err) {
         output.textContent = "Request failed: " + err.message;
