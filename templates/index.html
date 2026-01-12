@@ -2,29 +2,40 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>exam paper partner</title>
+  <title>Exam Paper Partner</title>
+  <link rel="stylesheet" href="style.css"/>
   <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
 </head>
 <body>
+  <h1 class="page-title">Exam Paper Partner</h1>
+  <div class="main">
+
+  <div class="left">
   <form id="uploadForm">
-    <p>
-      <label>
-        upload pyqs
-        <br>
-        <input type="file" name="pyqs" accept="application/pdf" multiple required>
-      </label>
-    </p>
+    
+    
+  <h3>Upload PYQs</h3>
+  <input
+  type="file" id="fileInput" name="pyqs" accept="application/pdf" multiple hidden
+>
+    
+  <div id="UploadArea" class="upload-area">
 
-    <button type="submit">Generate</button>
+  <div class="add-box" id="addPdfBtn">+</div>
+
+   <button id="generateBtn">Generate</button>
+
+  </div> 
   </form>
-
-  <hr>
-
+  </div>
+   
+   <div class="right">
   <h3>Question paper:</h3>
-  <!-- <div id="direct-output"></div> -->
   <div id="output">No output yet.</div>
+  </div>
 
+  </div>
 
   <script>
 
@@ -33,7 +44,6 @@
     });
     const form = document.getElementById("uploadForm");
     const output = document.getElementById("output");
-    // const direct_output = document.getElementById("direct-output")
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -53,7 +63,6 @@
         if (data.error) {
           output.textContent = "Error: " + data.error;
         } else {
-          // direct_output.innerHTML = data.questions
           output.innerHTML = marked.parse(data.questions);
 
         }
