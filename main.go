@@ -19,10 +19,13 @@ func main() {
 
 	r.POST("/generate", generateHandler)
 
+	r.Static("/static", "./static")
 	r.GET("/", func(c *gin.Context) {
+		c.HTML(http.StatusOK, "mainpage.html", nil)
+	})
+	r.GET("/paper", func(c *gin.Context) {
 		c.HTML(http.StatusOK, "index.html", nil)
 	})
-
 	r.Run()
 }
 
